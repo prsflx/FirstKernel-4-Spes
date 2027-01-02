@@ -121,6 +121,7 @@ case "$LTO_MODE" in
     ;;
 esac
 
+KV="$(awk '/^VERSION =/{v=$3} /^PATCHLEVEL =/{p=$3} /^SUBLEVEL =/{s=$3} END{print v"."p"."s}' "$COMMON/Makefile")"
 if [ "$STAGE" = "all" ] || [ "$STAGE" = "gki" ]; then
 # Kernel version from the Makefile (ACK updates change it)
 KV="$(awk '/^VERSION =/{v=$3} /^PATCHLEVEL =/{p=$3} /^SUBLEVEL =/{s=$3} END{print v"."p"."s}' "$COMMON/Makefile")"
